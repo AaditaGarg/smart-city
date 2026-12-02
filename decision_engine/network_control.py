@@ -371,10 +371,14 @@ class EmergencyManager:
         for i, lid in enumerate(route):
             if lid == from_link:
                 started = True
-            if not started:
+                link = self.net.links[lid]
+                # Camera detects ambulance near the stop line (<80m), so ETA to current junction is short
+                eta += min(4.0, link.travel_time_s) if "camera" in source.lower() else link.travel_time_s
+            elif started:
+                link = self.net.links[lid]
+                eta += link.travel_time_s
+            else:
                 continue
-            link = self.net.links[lid]
-            eta += link.travel_time_s
             if link.to_node in self.net.junctions and i + 1 < len(route):
                 nxt = route[i + 1]
                 turn = next((tt for tt, ol in link.out_links.items() if ol == nxt), "S")

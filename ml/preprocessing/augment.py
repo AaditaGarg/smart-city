@@ -6,8 +6,11 @@ copies of images containing under-represented classes so they are seen more ofte
 from __future__ import annotations
 
 import argparse
+import os
 import random
 from pathlib import Path
+
+os.environ.setdefault("NO_ALBUMENTATIONS_UPDATE", "1")
 
 import albumentations as A
 import cv2
