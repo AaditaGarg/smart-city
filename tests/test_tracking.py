@@ -52,4 +52,4 @@ def test_counts_feed_the_signal_engine():
         tc.update([det(1, "car", f, 0), det(2, "truck", f, 50)])
     counts = tc.unique_counts()
     res = webster_optimum_cycle([{"name": "A", "counts": counts}, {"name": "B", "counts": {"car": 1}}])
-    assert res["phase_timings"][0]["pcu"] == 4.0          # 1 car + 1 truck = 1.0 + 3.0
+    assert res["phase_timings"][0]["pcu"] == 3.2          # 1 car + 1 truck = 1.0 + 2.2 (IRC:106-1990)

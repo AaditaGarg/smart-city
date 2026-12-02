@@ -106,6 +106,9 @@ class ModelRegistry:
             import yaml
             cfg = yaml.safe_load((ROOT / "configs" / "project.yaml").read_text())
             if task == "vehicle":
+                wp = self.weights_path(task).name
+                if "indian" in wp and "indian_vehicle" in cfg:
+                    return list(cfg["indian_vehicle"]["classes"])
                 return list(cfg["vehicle"]["classes"])
             return [c["name"] for c in cfg["road_damage"]["classes"]]
         except Exception:
@@ -445,8 +448,9 @@ class ModelRegistry:
                     cls_indices = []
                     confidences = []
 
-                f = features_from_boxes(xywhn, cls_indices, confidences, classes)
-                feat_row = [f[k] for k in meta["features"]]
+                is_eng = any(k in meta["features"] for k in ("area_per_vehicle", "count_x_area"))
+                f = features_from_boxes(xywhn, cls_indices, confidences, classes, engineered=is_eng)
+                feat_row = [f.get(k, 0.0) for k in meta["features"]]
                 index = float(np.clip(meta["model"].predict([feat_row])[0], 0, 100))
                 level = int(to_level(index, meta["refs"]["thresholds"]))
                 return {"index": round(index, 2), "level": meta["levels"][level], "source": "random_forest"}

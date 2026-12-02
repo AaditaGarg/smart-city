@@ -10,12 +10,12 @@ vehicle:                # KITTI
   classes: [car, van, truck, tram]          # kept for traffic analysis; everything else = background
   train:
     model: yolo11n.pt
-    epochs: 30
+    epochs: 50                  # increased from 30 for better convergence
     imgsz: 640
     batch: 16
-    patience: 10
+    patience: 15                # increased from 10 to allow longer plateaus
     workers: 2
-    hyp: {fliplr: 0.5, flipud: 0.0, mosaic: 1.0, close_mosaic: 5, degrees: 0.0, cos_lr: true, scale: 0.5}
+    hyp: {fliplr: 0.5, flipud: 0.0, mosaic: 1.0, close_mosaic: 10, degrees: 0.0, cos_lr: true, scale: 0.5, mixup: 0.1}
 
 road_damage:            # RDD2022 India
   raw_dir: data/raw/rdd2022/India/train
@@ -33,12 +33,12 @@ road_damage:            # RDD2022 India
   oversample: {classes: [transverse_crack], copies: 3}   # offline augmentation of rare classes, train split only
   train:
     model: yolo11n.pt
-    epochs: 40
+    epochs: 60                  # increased from 40 for better convergence on hard classes
     imgsz: 640
     batch: 16
-    patience: 12
+    patience: 15                # increased patience
     workers: 2
-    hyp: {fliplr: 0.5, flipud: 0.0, mosaic: 1.0, close_mosaic: 5, degrees: 0.0, cos_lr: true, scale: 0.5, box: 7.5, cls: 0.75}
+    hyp: {fliplr: 0.5, flipud: 0.0, mosaic: 1.0, close_mosaic: 10, degrees: 0.0, cos_lr: true, scale: 0.5, box: 7.5, cls: 0.75, mixup: 0.1}
 
 indian_vehicle:         # DataCluster Labs Indian vehicles (VOC) + Kaggle ambulance set (YOLO), see prepare_indian.py
   raw_dirs: {voc: data/raw/indian_vehicle, ambulance: data/raw/ambulance}
